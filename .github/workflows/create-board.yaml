@@ -41,15 +41,28 @@ jobs:
 
       - name: Install kicad 10
         run: |
-          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          sudo apt-get update
-          sudo apt-get install -y kicad
-          echo "KiCad executable:"
-          which kicad-cli
-          echo "KiCad version:"
-          kicad-cli version
-          echo "All available KiCad CLI binaries:"
-          ls -l /usr/bin/kicad-cli*
+         sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
+         sudo apt-get update
+
+         echo "===== UBUNTU VERSION ====="
+         cat /etc/os-release
+
+         echo "===== KICAD APT POLICY ====="
+         apt-cache policy kicad
+
+         CANDIDATE=$(apt-cache policy kicad | awk '/Candidate:/ {print $2}')
+         echo "KiCad candidate: $CANDIDATE"
+
+         if [[ "$CANDIDATE" != 10* ]]; then
+         echo "ERROR: KiCad 10 is not available from APT!"
+         exit 1
+         fi
+
+         sudo apt-get install --install-recommends -y kicad
+
+         echo "===== INSTALLED VERSION ====="
+         kicad-cli version
+
 
       - name: Generate Gerber Files
         run: |
