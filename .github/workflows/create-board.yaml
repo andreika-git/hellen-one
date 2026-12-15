@@ -42,7 +42,14 @@ jobs:
       - name: Install kicad 10
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          sudo apt-get install kicad
+          sudo apt-get update
+          sudo apt-get install -y kicad
+          echo "KiCad executable:"
+          which kicad-cli
+          echo "KiCad version:"
+          kicad-cli version
+          echo "All available KiCad CLI binaries:"
+          ls -l /usr/bin/kicad-cli*
 
       - name: Generate Gerber Files
         run: |
