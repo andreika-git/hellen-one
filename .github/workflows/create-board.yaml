@@ -10,7 +10,7 @@ on:
 
 jobs:
   create-board:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
 
@@ -41,27 +41,10 @@ jobs:
 
       - name: Install kicad 10
         run: |
-         sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-         sudo apt-get update
-
-         echo "===== UBUNTU VERSION ====="
-         cat /etc/os-release
-
-         echo "===== KICAD APT POLICY ====="
-         apt-cache policy kicad
-
-         CANDIDATE=$(apt-cache policy kicad | awk '/Candidate:/ {print $2}')
-         echo "KiCad candidate: $CANDIDATE"
-
-         if [[ "$CANDIDATE" != 10* ]]; then
-         echo "ERROR: KiCad 10 is not available from APT!"
-         exit 1
-         fi
-
-         sudo apt-get install --install-recommends -y kicad
-
-         echo "===== INSTALLED VERSION ====="
-         kicad-cli version
+          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad
+          kicad-cli version
 
 
       - name: Generate Gerber Files
